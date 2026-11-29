@@ -147,6 +147,7 @@ Laporan user: `uv tool install agyswap-cli` 0.3.1 di Windows langsung gagal saat
 
 ## Validasi
 
+- 2026-11-02 (proses agy aktif dan deteksi `AGY_RUNNING`): Pengujian switch di TUI menghasilkan error `agy is running. Exit it first: a running agy refreshes and re-saves its own token, undoing the switch.` Bukti proses: `pgrep -a -x agy` mendeteksi sesi agy aktif (PID 66524 di pane %3 dan PID 89273 di pane %6). Ini bukan bug v0.3.2 melainkan invariant keamanan yang bekerja sesuai spesifikasi: agy hanya membaca keyring saat startup dan menulis balik token setiap jam, sehingga switch saat agy hidup diblokir agar switch tidak tertimpa dan tidak diabaikan oleh sesi yang sedang jalan. Di CLI bisa di-override via `--ignore-running`, sedangkan di TUI sengaja ditolak tanpa jalan pintas.
 - 2026-11-02 (agy 1.4.12, add account dan token refresh): agy 1.4.12 mengubah format penyimpanan token di keyring dengan meniadakan JWT `id_token` dan menyimpan email langsung di `id_token_email` (ukuran berkurang dari ~1690 byte menjadi 563 byte). Akibatnya `email_of()` gagal dan `agyswap add` memunculkan `error: agy is not signed in`. Perbaikan:
   1. `email_of()` di `src/agyswap/cli.py` membaca `id_token_email` sebelum fallback ke `claims(token)["email"]`.
   2. `fresh_token()` di `src/agyswap/usage.py` mencari client ID dari binary agy (`_agy_client_ids`) jika `azp` tidak ada dalam claims.

@@ -25,7 +25,7 @@ Langkah verifikasi setiap task harus berupa perintah yang benar-benar ada di rep
 
 # Method
 
-Prosedur di bawah di-vendor dari `addyosmani/agent-skills` (`skills/planning-and-task-breakdown`) pada commit `301b02b`. Bagian agyswap di atas menang setiap kali keduanya bertentangan — termasuk lokasi file: `architecture/PLAN.md`, bukan `tasks/plan.md` atau `tasks/todo.md`.
+Prosedur di bawah di-vendor dari `addyosmani/agent-skills` (`skills/planning-and-task-breakdown`) pada commit `e997ac5`. Bagian agyswap di atas menang setiap kali keduanya bertentangan — termasuk lokasi file: `architecture/PLAN.md`, bukan `tasks/plan.md` atau `tasks/todo.md`.
 
 ## Planning and Task Breakdown
 
@@ -191,6 +191,8 @@ When using an external tracker, note it in `tasks/plan.md` (e.g. "Tasks tracked 
 
 ```markdown
 # Implementation Plan: [Feature/Project Name]
+
+Source spec: [path to the spec this plan was generated from, e.g. SPEC.md or SPEC-<change>.md; omit if no spec]
 
 ## Overview
 [One paragraph summary of what we're building]

@@ -80,7 +80,7 @@ Catat versi yang dipilih, daftar commit beserta kategorinya, dan hasil publish d
 
 # Method
 
-Prosedur di bawah di-vendor dari `addyosmani/agent-skills` (`skills/shipping-and-launch`) pada commit `301b02b`. Bagian agyswap di atas menang setiap kali keduanya bertentangan.
+Prosedur di bawah di-vendor dari `addyosmani/agent-skills` (`skills/shipping-and-launch`) pada commit `e997ac5`. Bagian agyswap di atas menang setiap kali keduanya bertentangan.
 
 ## Shipping and Launch
 
@@ -420,7 +420,7 @@ For every shipped service:
 
 ## Accessibility Checklist
 
-Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engineering` skill.
+Quick reference for WCAG 2.2 AA conformance. Use `frontend-ui-engineering` while building interfaces and `accessibility-engineering` when auditing and remediating them.
 
 ### Table of Contents
 
@@ -469,7 +469,7 @@ Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engin
 - [ ] Language declared (`<html lang="en">`)
 - [ ] Page has a descriptive `<title>`
 - [ ] Links distinguish from surrounding text (not by color alone)
-- [ ] Touch targets ≥ 44x44px on mobile
+- [ ] Touch targets meet 24x24 CSS px (SC 2.5.8, AA), including its spacing and exception rules; 44x44 CSS px is the enhanced AAA target (SC 2.5.5)
 - [ ] Meaningful empty states (not blank screens)
 
 ### Common HTML Patterns
@@ -543,9 +543,9 @@ Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engin
 ### Testing Tools
 
 ```bash
-# Automated audit
-npx --package=@axe-core/cli axe http://localhost:3000
-npx pa11y             # CLI accessibility checker
+# Automated audit (versions pinned for repeatable browser-driver behavior)
+npx --yes @axe-core/cli@4.13.0 http://localhost:3000 --exit
+npx --yes pa11y@9.1.1 http://localhost:3000
 
 # In browser
 # Chrome DevTools → Lighthouse → Accessibility
@@ -1106,18 +1106,20 @@ res.status(500).json({
 
 ### OWASP Top 10 Quick Reference
 
+Numbering follows the [OWASP Top 10:2025](https://owasp.org/Top10/2025/). Cite a category with its year (`A06:2025`), since the 2021 edition used different numbers for several of the same categories.
+
 | # | Vulnerability | Prevention |
 |---|---|---|
-| 1 | Broken Access Control | Auth checks on every endpoint, ownership verification |
-| 2 | Cryptographic Failures | HTTPS, strong hashing, no secrets in code |
-| 3 | Injection | Parameterized queries, input validation |
-| 4 | Insecure Design | Threat modeling, spec-driven development |
-| 5 | Security Misconfiguration | Security headers, minimal permissions, audit deps |
-| 6 | Vulnerable Components | The ecosystem's dependency audit (`npm audit`, `pip-audit`, ...), keep deps updated, minimal deps |
-| 7 | Auth Failures | Strong passwords, rate limiting, session management |
-| 8 | Data Integrity Failures | Verify updates/dependencies, signed artifacts |
-| 9 | Logging Failures | Log security events, don't log secrets |
-| 10 | SSRF | Validate/allowlist URLs, restrict outbound requests |
+| A01 | Broken Access Control (now includes SSRF) | Auth checks on every endpoint, ownership verification; validate/allowlist server-side fetch URLs, restrict outbound requests |
+| A02 | Security Misconfiguration | Security headers, minimal permissions, secure defaults |
+| A03 | Software Supply Chain Failures | The ecosystem's dependency audit (`npm audit`, `pip-audit`, ...), keep deps updated, minimal deps, review new packages and install scripts |
+| A04 | Cryptographic Failures | HTTPS, strong hashing, no secrets in code |
+| A05 | Injection | Parameterized queries, input validation |
+| A06 | Insecure Design | Threat modeling, spec-driven development |
+| A07 | Authentication Failures | Strong passwords, rate limiting, session management |
+| A08 | Software or Data Integrity Failures | Verify updates, signed artifacts, no deserialization of untrusted data |
+| A09 | Security Logging and Alerting Failures | Log security events, alert on them, don't log secrets |
+| A10 | Mishandling of Exceptional Conditions | Fail closed, handle every error path, generic error bodies |
 
 ### OWASP Top 10 for LLMs Quick Reference
 

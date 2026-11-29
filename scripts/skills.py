@@ -2,7 +2,7 @@
 
 Each skills/agyswap-<verb>/SKILL.md keeps its own agyswap section (everything above
 `# Method`); the rest is rebuilt from upstream HEAD: the upstream SKILL.md body with
-headings demoted one level, `../../references/*.md` links pointed at the inlined
+headings demoted one level, `references/shared/*.md` links pointed at the inlined
 `# Reference` section, and the referenced checklists appended. The pinned commit is
 updated here and in AGENTS.md.
 
@@ -79,7 +79,7 @@ def build(up: Path, commit: str, skill: str, header: str) -> str:
         return f'the **{title(m.group(1))}** section under "Reference" at the end of this file'
 
     body = strip_frontmatter((up / "skills" / upstream / "SKILL.md").read_text()).strip()
-    body = re.sub(r"`\.\./\.\./references/([a-z0-9-]+)\.md(?:#[^`]*)?`", link, demote(body))
+    body = re.sub(r"`(?:\.\./\.\./)?references/(?:shared/)?([a-z0-9-]+)\.md(?:#[^`]*)?`", link, demote(body))
     text = (
         header
         + SEPARATOR
